@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05061a">
-<meta name="app-version" content="v6.3">
+<meta name="app-version" content="v6.4">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
-(function(){var V='v6.3';
+(function(){var V='v6.4';
 try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});}).catch(function(){});}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n);});}).catch(function(){});}catch(e){}
 try{var u=location.pathname,fl='sr_ver_chk';if(!sessionStorage.getItem(fl)&&window.fetch&&!/^#(auto|dbg)/.test(location.hash)){sessionStorage.setItem(fl,'1');
@@ -76,7 +76,7 @@ h1{margin:0;font-size:38px;letter-spacing:2px;font-weight:900;background:linear-
 .disc{position:absolute;top:0;left:50%;width:100px;height:100px;margin-left:-50px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff6c0,#ffc61a 55%,#b8770a);border:4px solid #fff0a0;box-shadow:0 0 30px #ffb02e,inset 0 0 14px rgba(120,60,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a4300;font-weight:900}
 .disc .star{font-size:50px;line-height:44px;text-shadow:0 2px 0 #fff6c0}
 .disc .lvt{font-size:12px;letter-spacing:1px}
-#medName{font-size:28px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 0 16px #59e0ff,0 2px 6px #000;max-width:92vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+#medName{unicode-bidi:plaintext;font-size:28px;font-weight:900;letter-spacing:0;color:#fff;text-shadow:0 0 16px #59e0ff,0 2px 6px #000;max-width:92vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 #nameIn{width:100%;max-width:320px;height:54px;border-radius:16px;border:2px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:22px;text-align:center;font-weight:700;margin:14px 0;outline:0}
 #chName b{color:#ffe066}
 #reward{background:rgba(3,4,20,.93)}</style>
@@ -108,7 +108,7 @@ h1{margin:0;font-size:38px;letter-spacing:2px;font-weight:900;background:linear-
     <button class="arrow" id="next">›</button>
   </div>
   <div class="small"><span class="stat">Best <b id="mbest">0</b> m</span></div>
-  <div class="small" style="opacity:.55;font-size:11px;margin-top:6px" id="ver">v6.3</div>
+  <div class="small" style="opacity:.55;font-size:11px;margin-top:6px" id="ver">v6.4</div>
   <div class="small"><button id="chName">✎ Name: <b id="pname"></b></button></div>
   <div id="missions"></div>
 </div>
@@ -127,7 +127,7 @@ h1{margin:0;font-size:38px;letter-spacing:2px;font-weight:900;background:linear-
 <div class="panel full" id="reward">
   <div class="sub" id="rwsub">Level complete</div>
   <h1 id="rwtitle">Moon Dust cleared</h1>
-  <div class="medalbox"><div id="medal"><div class="ribbon"></div><div class="disc"><div class="star">★</div><div class="lvt" id="medLv">LEVEL 1</div></div></div><div id="medName"></div></div>
+  <div class="medalbox"><div id="medal"><div class="ribbon"></div><div class="disc"><div class="star">★</div><div class="lvt" id="medLv">LEVEL 1</div></div></div><div id="medName" dir="auto"></div></div>
   <div class="chest" id="chest" style="font-size:64px">🎁</div>
   <div class="reward" id="rwamt">Tap the chest</div>
   <div class="perk" id="rwnote">&nbsp;</div>
@@ -832,7 +832,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&stat
 $('chName').onclick=function(){askName(null);};
 $('nameOk').onclick=saveName;$('nameIn').onkeydown=function(e){if(e.key==='Enter')saveName();};
 $('rwshare').onclick=function(){
-  var url=location.href.split('#')[0],nm=pname(),txt=(nm?nm+' ':'I ')+'earned the Level '+level+' medal ('+LEVELS[(level-1)%5].name+') in Subway Rush Space Run! Can you beat it?';
+  var url='https://t.me/SubwayRushGameBot/play',nm=pname(),txt=(nm?nm+' ':'I ')+'earned the Level '+level+' medal ('+LEVELS[(level-1)%5].name+') in Subway Rush Space Run! Can you beat it?';
   try{
     if(TG&&TG.openTelegramLink){TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt));return;}
     if(navigator.share){navigator.share({title:'Subway Rush',text:txt,url:url}).catch(function(){});return;}
@@ -840,7 +840,7 @@ $('rwshare').onclick=function(){
   }catch(e){}
 };
 $('share').onclick=function(){
-  var url=location.href.split('#')[0],txt='I ran '+Math.floor(dist)+' m (level '+level+') in Subway Rush Space Run! Can you beat me?';
+  var url='https://t.me/SubwayRushGameBot/play',txt='I ran '+Math.floor(dist)+' m (level '+level+') in Subway Rush Space Run! Can you beat me?';
   try{
     if(TG&&TG.openTelegramLink){TG.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt));return;}
     if(navigator.share){navigator.share({title:'Subway Rush',text:txt,url:url}).catch(function(){});return;}
