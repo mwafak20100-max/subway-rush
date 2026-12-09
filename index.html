@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05061a">
-<meta name="app-version" content="v6.2">
+<meta name="app-version" content="v6.3">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <script>
-(function(){var V='v6.2';
+(function(){var V='v6.3';
 try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister();});}).catch(function(){});}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(function(k){k.forEach(function(n){caches.delete(n);});}).catch(function(){});}catch(e){}
 try{var u=location.pathname,fl='sr_ver_chk';if(!sessionStorage.getItem(fl)&&window.fetch&&!/^#(auto|dbg)/.test(location.hash)){sessionStorage.setItem(fl,'1');
@@ -108,7 +108,7 @@ h1{margin:0;font-size:38px;letter-spacing:2px;font-weight:900;background:linear-
     <button class="arrow" id="next">›</button>
   </div>
   <div class="small"><span class="stat">Best <b id="mbest">0</b> m</span></div>
-  <div class="small" style="opacity:.55;font-size:11px;margin-top:6px" id="ver">v6.2</div>
+  <div class="small" style="opacity:.55;font-size:11px;margin-top:6px" id="ver">v6.3</div>
   <div class="small"><button id="chName">✎ Name: <b id="pname"></b></button></div>
   <div id="missions"></div>
 </div>
@@ -560,16 +560,16 @@ var OG={jersey:new THREE.BoxGeometry(1.9,.75,.7),slab:new THREE.BoxGeometry(2.05
  rock:new THREE.IcosahedronGeometry(1,1),post:new THREE.BoxGeometry(.5,2.7,.5),bar:new THREE.BoxGeometry(7.0,.6,.5),warn:new THREE.BoxGeometry(7.0,.06,.35),halo:new THREE.SphereGeometry(1,12,10)};
 function mkBarrier(lane,z){
   var g=new THREE.Group(),x=LANE[lane],crate=Math.random()<.45;
-  if(crate){var c=new THREE.Mesh(OG.crate,OM.crate);c.position.y=.7;g.add(c);var l=new THREE.Mesh(OG.lamp,OM.lamp);l.position.y=1.5;g.add(l);
-    g.position.set(x,0,z);return addObj({type:'obs',mesh:g,x:x,z:z,w:1.5,y0:0,y1:1.4,d:1.5});}
+  if(crate){var c=new THREE.Mesh(OG.crate,OM.crate);c.scale.set(.8,.8,.8);c.position.y=.56;g.add(c);var l=new THREE.Mesh(OG.lamp,OM.lamp);l.position.y=1.28;g.add(l);
+    g.position.set(x,0,z);return addObj({type:'obs',mesh:g,x:x,z:z,w:1.2,y0:0,y1:1.1,d:1.2});}
   var b=new THREE.Mesh(OG.jersey,OM.stripe);b.position.y=.55;g.add(b);var sl=new THREE.Mesh(OG.slab,OM.dark);sl.position.y=.09;g.add(sl);
   [-.7,.7].forEach(function(px){var l=new THREE.Mesh(OG.lamp,OM.lamp);l.position.set(px,1.0,0);g.add(l);});
-  g.position.set(x,0,z);return addObj({type:'obs',mesh:g,x:x,z:z,w:1.9,y0:0,y1:.95,d:.8});
+  g.position.set(x,0,z);return addObj({type:'obs',mesh:g,x:x,z:z,w:1.9,y0:0,y1:.85,d:.8});
 }
 function mkTall(lane,z){
   var g=new THREE.Group(),x=LANE[lane];
   if(Math.random()<.3){var r=new THREE.Mesh(OG.rock,OM.rock);r.scale.set(1.0,1.15,1.0);r.position.y=1.0;r.rotation.y=Math.random()*6;g.add(r);var r2=new THREE.Mesh(OG.rock,OM.rock);r2.scale.set(.55,.5,.55);r2.position.set(.7,.4,.5);g.add(r2);
-    g.position.set(x,0,z);return addObj({type:'obs',mesh:g,x:x,z:z,w:1.9,y0:0,y1:2.3,d:1.9});}
+    g.position.set(x,0,z);return addObj({type:'obs',mesh:g,x:x,z:z,w:1.9,y0:0,y1:2.15,d:1.9});}
   var c=new THREE.Mesh(OG.cont,OM.cont[(Math.random()*3)|0]);c.position.y=1.65;g.add(c);
   var l=new THREE.Mesh(OG.lamp,OM.lamp);l.position.set(0,3.45,-1.4);g.add(l);
   g.position.set(x,0,z);return addObj({type:'obs',mesh:g,x:x,z:z,w:1.9,y0:0,y1:3.3,d:3.4});
@@ -790,7 +790,7 @@ function hit(){
 function move(d){if(state!=='play')return;laneI=Math.max(0,Math.min(2,laneI+d));}
 function jump(){
   if(state!=='play')return;
-  if(grounded){vy=12.8;grounded=false;slideT=0;sfxJump();}
+  if(grounded){vy=13.4;grounded=false;slideT=0;sfxJump();jumpBuf=0;}else if(!jetting){jumpBuf=.16;}
 }
 function slide(){
   if(state!=='play')return;
@@ -898,7 +898,7 @@ function setPose(dt,mode){
   hero.scale.set(u.base*sx*(1+sqv*.8),u.base*sy*(1-sqv),u.base*sx*(1+sqv*.8));
 }
 function poseEnd(u){}
-var TS=.68,shutK=0,patLen=0,evT=0,shipT=3,ringNext=false,lastShutT=-99;
+var jumpBuf=0,TS=.68,shutK=0,patLen=0,evT=0,shipT=3,ringNext=false,lastShutT=-99;
 function setLen(){LEN=level===1?320:(level===2?450:Math.min(760,430+level*38));}
 function update(dt){
   dt*=TS;time+=dt;lerpTheme(dt);
@@ -949,7 +949,7 @@ function update(dt){
     shuttleT-=dt;jetting=true;grounded=false;vy=0;slideT=0;hy+=(4.2-hy)*Math.min(1,dt*3.2);
     if(shuttleT<=0){shuttleT=0;jetting=false;invuln=Math.max(invuln,2.2);toast('LAND!');}
   }else{
-    jetting=false;vy-=(vy<0&&!grounded?23.5:27)*dt;if(vy<-18)vy=-18;hy+=vy*dt;
+    jetting=false;vy-=(vy<0&&!grounded?24.5:29)*dt;if(vy<-18)vy=-18;hy+=vy*dt;
     if(!hole&&hy<=0){hy=0;if(vy<0)vy=0;grounded=true;}
     else if(hy>0.001||hole)grounded=false;
   }
@@ -958,6 +958,7 @@ function update(dt){
     tiles.forEach(function(t){if(Math.abs(t.position.z)<TILE)t.visible=true;});
     hy=0;vy=0;grounded=true;invuln=Math.max(invuln,1.8);
   }
+  if(jumpBuf>0){jumpBuf-=dt;if(grounded&&!jetting){jumpBuf=0;jump();}}
   if(slideT>0){slideT-=dt;if(!grounded)slideT=0;}
   if(invuln>0)invuln-=dt;
   if(magnetT>0)magnetT-=dt;
@@ -975,7 +976,7 @@ function update(dt){
       if(Math.abs(q.z)<1.2&&Math.abs(q.x-px)<1.0&&hy<4.6){removeObj(q);sfxPick();
         if(q.kind==='magnet'){magnetT=9*(heroDef.mag||1);toast('MAGNET');}else if(q.kind==='shield'){shield=true;toast('SHIELD');}else{startShuttle();}}
     }else if(q.type==='obs'){
-      if(shuttleT<=0&&Math.abs(q.z)<q.d/2+.4&&Math.abs(q.x-px)<q.w/2+.3&&hy<q.y1&&hy+ph>q.y0){hit();}
+      if(shuttleT<=0&&Math.abs(q.z)<q.d/2+.2&&Math.abs(q.x-px)<q.w/2+.2&&hy<q.y1&&hy+ph>q.y0){hit();}
     }else if(q.type==='gate'){
       if(q.z>.5&&state==='play'){levelDone();return;}
     }
