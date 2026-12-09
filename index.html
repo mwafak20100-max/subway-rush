@@ -391,7 +391,7 @@ function makeHero(d){
   function hcap(r){return addH(new THREE.SphereGeometry(r||.215,16,10,0,6.283,0,1.7),hair,0,H+.02,.01);}
   function pivot(x,y,z){var p=new THREE.Group();p.position.set(x,y,z);hd.add(p);return p;}
   u.tail=null;
-  if(st==='ponytail'){hcap();addH(new THREE.SphereGeometry(.07,10,8),hair,0,H+.04,.24);u.tail=pivot(0,H+.04,.25);var tl=new THREE.Mesh(new THREE.CylinderGeometry(.06,.025,.4,8),hair);tl.position.y=-.2;u.tail.add(tl);}
+  if(st==='ponytail'){hcap(.2);u.tail=pivot(0,H-.1,.23);var tl=new THREE.Mesh(new THREE.CylinderGeometry(.045,.02,.34,8),hair);tl.position.y=-.17;u.tail.add(tl);}
   else if(st==='long'){hcap();u.tail=pivot(0,H+.05,.16);var lh=new THREE.Mesh(new THREE.BoxGeometry(.4,.55,.1),hair);lh.position.y=-.27;u.tail.add(lh);}
   else if(st==='spiky'){hcap();for(var i=0;i<7;i++){var a=i/7*6.283,c=addH(new THREE.ConeGeometry(.05,.16,6),hair,Math.cos(a)*.11,H+.2,Math.sin(a)*.11);c.rotation.z=-Math.cos(a)*.6;c.rotation.x=Math.sin(a)*.6;}addH(new THREE.ConeGeometry(.06,.2,6),hair,0,H+.25,0);}
   else if(st==='afro'){addH(new THREE.SphereGeometry(.27,16,12),hair,0,H+.04,.04);}
@@ -639,7 +639,7 @@ function mkTrain(){
   var nose=new THREE.Mesh(trainNose,hullMat);nose.position.set(0,.8,.25);g.add(nose);
   [-.6,.6].forEach(function(x){var l=new THREE.Mesh(trainLight,lampWhite);l.position.set(x,.75,.52);g.add(l);});
   var wl=new THREE.Mesh(new THREE.BoxGeometry(1.7,.5,.05),lampRed);wl.position.set(0,1.35,.52);wl.material=glowMat;g.add(wl);
-  g.position.x=side*5.6;
+  g.position.x=side*4.7;
   var t={mesh:g,len:n*L,oncoming:oncoming};
   if(/train/.test(Q)){oncoming=true;t.oncoming=true;g.position.z=-40;}else if(oncoming){g.position.z=-150;}else{g.rotation.y=Math.PI;g.position.z=8;}
   scene.add(g);trains.push(t);
