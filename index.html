@@ -740,7 +740,7 @@ function pname(){return (save.name||'').trim();}
 function medalLabel(){var n=pname();if(!n)return 'HERO';return n.length<=10?n:n.charAt(0).toUpperCase();}
 var afterName=null;
 function askName(cb){afterName=cb;$('nameIn').value=pname();show('menu',false);show('namep',true);setTimeout(function(){try{$('nameIn').focus();}catch(e){}},50);}
-function saveName(){var n=$('nameIn').value.replace(/[<>&]/g,'').trim().slice(0,14);if(!n){$('nameIn').style.borderColor='#ff5f7a';return;}save.name=n;persist();show('namep',false);show('menu',true);refreshMenu();var f=afterName;afterName=null;if(f)f();}
+function saveName(){var n=$('nameIn').value.replace(/[<>&]/g,'').trim().slice(0,14);if(!n){$('nameIn').value='Guest';return saveName();}save.name=n;persist();show('namep',false);show('menu',true);refreshMenu();var f=afterName;afterName=null;if(f)f();}
 function onGo(){
   var h=HEROES[menuIdx];
   if(save.unlocked.indexOf(h.id)<0){if(save.shards>=h.cost){save.shards-=h.cost;save.unlocked.push(h.id);persist();tone(600,.3,'triangle',.25,1200);refreshMenu();}return;}
