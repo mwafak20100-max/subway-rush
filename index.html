@@ -27,7 +27,7 @@ fetch(u+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();})
 <meta name="twitter:title" content="Subway Rush - Free Space Runner Game">
 <meta name="twitter:description" content="Free one-tap space runner. Dodge obstacles, grab coins and see how far you can go, right in your browser.">
 <!-- Telegram SDK served from this repo: the CDN copy added ~600 ms to first paint -->
-<link rel="preload" as="script" href="telegram-web-app.js"><script src="telegram-web-app.js"></script>
+<link rel="preload" as="script" href="telegram-web-app.js"><script defer src="telegram-web-app.js" onload="try{var T=window.Telegram&&window.Telegram.WebApp;if(T){T.ready();T.expand();if(T.disableVerticalSwipes)T.disableVerticalSwipes();if(T.setHeaderColor)T.setHeaderColor('#05061a');if(T.setBackgroundColor)T.setBackgroundColor('#05061a');}}catch(e){}"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;background:#05061a;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none}
