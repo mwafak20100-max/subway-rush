@@ -744,7 +744,7 @@ function saveName(){var n=$('nameIn').value.replace(/[<>&]/g,'').trim().slice(0,
 function onGo(){
   var h=HEROES[menuIdx];
   if(save.unlocked.indexOf(h.id)<0){if(save.shards>=h.cost){save.shards-=h.cost;save.unlocked.push(h.id);persist();tone(600,.3,'triangle',.25,1200);refreshMenu();}return;}
-  save.hero=h.id;persist();if(!pname()){askName(function(){startRun();});return;}startRun();
+  save.hero=h.id;persist();startRun();   /* no name gate: Play starts the run; the menu Name button is the only way to set one */
 }
 function gameOver(){
   state='over';stopMusic();if(jetG)jetG.gain.value=0;sfxHit();
